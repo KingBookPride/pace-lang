@@ -1,0 +1,9 @@
+\note 内存预算演示：limit 控制上限，_size 查询占用，_quantity 查询有效元素数。\note
+function main
+  initialize automatic a_2 limit 256
+  reassign a_1_1 1
+  reassign a_1_2 2
+  output "a_size=", a_size, " a_quantity=", a_quantity, "\n"
+  if a_size > 192
+    free a
+  output "after free: a_size=", a_size, " a_quantity=", a_quantity, "\n"

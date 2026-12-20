@@ -1,4 +1,4 @@
-# Pace v0.5.0-rc.1
+# Pace v0.5.0
 
 [English](#english) | [简体中文](#简体中文)
 
@@ -6,7 +6,15 @@
 
 ## English
 
-Pace v0.5.0-rc.1 adds read-only `_size` / `_quantity` attributes, bare identifier subscripts, and a unified 64-bit slot accounting for `limit`.
+Pace v0.5.0 adds read-only `_size` / `_quantity` attributes, bare identifier subscripts, and a unified 64-bit slot accounting for `limit`.
+
+### Changes since rc.1
+
+- No language semantics changed; `src/` is unchanged from the release candidate.
+- Added seven cases: `attr_bare_index_precedence`, `err_attr_readonly_input`, `err_attr_readonly_free`, `err_attr_readonly_delete`, `err_attr_readonly_initialize`, `err_attr_readonly_automatic`, and `err_attr_dim_conflict`.
+- Added `examples/memory_budget.pace` to demonstrate `limit`, `_size`, `_quantity`, and `free`.
+- The full suite now contains **95** cases.
+- Rewrote both README files into aligned reader-oriented language guides, and updated their version lines to `v0.5.0`.
 
 ### Breaking changes
 
@@ -60,21 +68,35 @@ function main
 ### Compatibility
 
 - Rename any identifier named `size` or `quantity`.
-- Replace `limit n` with `limit n` where `n >= 64`; omit `limit` for an unbounded variable.
+- Ensure every `limit n` satisfies `n >= 64`; omit `limit` for an unbounded variable.
 - `a_i` is a new accepted spelling; existing `a_(i)` programs are unaffected.
 - `_size` / `_quantity` are read-only and cannot appear on the left side of a mutation.
 
 ### Verification
 
-- All **88** cases pass: 44 positive, 42 error, 2 warning (73 previous + 15 new).
+- All **95** cases pass: 45 positive, 48 error, 2 warning (88 previous + 7 new).
 - `interp_smoke`: **73/73 PASS**; `parser_smoke` and `lexer_smoke` pass.
 - `pace.exe` builds with `-Wall -Wextra -pedantic` and no warnings; all examples run.
+- `examples/memory_budget.pace` produces exactly:
+
+```text
+a_size=256 a_quantity=1
+after free: a_size=64 a_quantity=0
+```
 
 ---
 
 ## 简体中文
 
-Pace v0.5.0-rc.1 新增只读 `_size` / `_quantity` 属性、裸标识符下标，并统一 `limit` 的 64 bit 槽位口径。
+Pace v0.5.0 新增只读 `_size` / `_quantity` 属性、裸标识符下标，并统一 `limit` 的 64 bit 槽位口径。
+
+### rc.1 以来的变化
+
+- 没有语言语义变更；`src/` 与候选发布版保持一致。
+- 新增七个用例：`attr_bare_index_precedence`、`err_attr_readonly_input`、`err_attr_readonly_free`、`err_attr_readonly_delete`、`err_attr_readonly_initialize`、`err_attr_readonly_automatic`、`err_attr_dim_conflict`。
+- 新增 `examples/memory_budget.pace`，演示 `limit`、`_size`、`_quantity` 与 `free`。
+- 全量用例总数现为 **95**。
+- 两份 README 已重写为结构对应的读者向语言指南，版本行更新为 `v0.5.0`。
 
 ### Breaking changes（破坏性变更）
 
@@ -134,10 +156,16 @@ function main
 
 ### 验证
 
-- **88** 个用例全部通过：正例 44、错误例 42、warning 例 2（原 73 + 新增 15）。
+- **95** 个用例全部通过：正例 45、错误例 48、warning 例 2（原 88 + 新增 7）。
 - `interp_smoke`：**73/73 PASS**；`parser_smoke`、`lexer_smoke` 通过。
 - `pace.exe` 以 `-Wall -Wextra -pedantic` 构建无警告；所有示例运行正常。
+- `examples/memory_budget.pace` 精确输出：
+
+```text
+a_size=256 a_quantity=1
+after free: a_size=64 a_quantity=0
+```
 
 ---
 
-**Full Changelog:** compare `v0.4.1...v0.5.0-rc.1`
+**Full Changelog:** compare `v0.4.1...v0.5.0`
